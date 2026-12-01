@@ -1,12 +1,12 @@
 import axios from "axios";
+import { afficherDashboard } from "./dashboard.js";
 let plants=[]
 
 async function chargerPlants() {
     try{
     const response= await axios.get('/plants.json')
     plants=response.data.plants
-    
-    console.log(plants)
+    afficherDashboard(plants)
     }catch(error){
         console.error('Erreur lors du chargement des plantes:', error)
 
