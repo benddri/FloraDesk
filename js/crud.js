@@ -7,6 +7,12 @@ export function initialiserFormulaire(plants) {
     const showFormBtn = document.getElementById("show-form-btn");
     let plantEncoureDeModification = null
     const submitBtn = form.querySelector('button[type="submit"]');
+    const nameError = document.getElementById("name-error")
+    const priceError = document.getElementById("price-error")
+    const quantityError = document.getElementById("quantity-error")
+    const imageError = document.getElementById("image-error")
+    const categoryError = document.getElementById("category-error");
+    const expositionError = document.getElementById("exposition-error");
 
     showFormBtn.addEventListener("click", () => {
         form.classList.remove("hidden");
@@ -18,13 +24,13 @@ export function initialiserFormulaire(plants) {
         const btn = e.target.closest("button[data-action]")
         if (!btn) return
         const id = btn.dataset.id
-        if(btn.dataset.action==="delete"){
+        if (btn.dataset.action === "delete") {
             const confirmation = confirm("voulez-vous vraiment supprimer cette plant ?")
-            if(!confirmation)return
-            
-            const indexSupp= plants.findIndex(p=> p.id === id)
-            if(indexSupp !==-1){
-                plants.splice(indexSupp,1)
+            if (!confirmation) return
+
+            const indexSupp = plants.findIndex(p => p.id === id)
+            if (indexSupp !== -1) {
+                plants.splice(indexSupp, 1)
                 afficherCards(plants)
                 afficherDashboard(plants)
             }
@@ -59,14 +65,52 @@ export function initialiserFormulaire(plants) {
 
         const formData = new FormData(form);
 
-        const name = formData.get("name");
+        const name = formData.get("name").trim();
         const scientificName = formData.get("scientificName");
         const category = formData.get("category");
         const exposition = formData.get("exposition");
         const watering = formData.get("watering");
         const quantity = Number(formData.get("quantity"));
         const price = Number(formData.get("price"));
-        const image = formData.get("image");
+        const image = formData.get("image").trim();
+        nameError.textContent = "";
+        priceError.textContent = "";
+        quantityError.textContent = "";
+        imageError.textContent = "";
+        categoryError.textContent = "";
+        expositionError.textContent = "";
+        let isValid = true
+        if (!name) {
+            nameError.textContent = "le nom est obligatoire"
+            isValid = false
+        }
+        if (!category) {
+            categoryError.textContent = "Veuillez choisir une catégorie.";
+            isValid = false;
+        }
+        if (!exposition) {
+            expositionError.textContent = "Veuillez choisir une exposition.";
+            isValid = false;
+        }
+        if (price <= 0 || !Number.isFinite(price)) {
+            priceError.textContent = "le prix doit etre supérieur a 0"
+            isValid = false
+        }
+        if (formData.get("quantity") === "" || !Number.isInteger(quantity) || quantity < 0) {
+            quantityError.textContent = "La quantité doit etre un nombre entier positif ou nul.";
+            isValid = false;
+        }
+        if (image && !URL.canParse(image)) {
+            imageError.textContent = "veulliez saisir une URLvalide"
+            isValid = false
+        }
+        if (!isValid) {
+            return;
+        }
+
+
+
+
         if (plantEncoureDeModification) {
             const index = plants.findIndex(p => p.id === plantEncoureDeModification);
             plants[index] = {
@@ -87,6 +131,7 @@ export function initialiserFormulaire(plants) {
             form.reset();
             form.classList.add("hidden");
             showFormBtn.classList.remove("hidden");
+            return;
 
         }
         const dernierId = plants.reduce((max, plant) => {
@@ -110,7 +155,7 @@ export function initialiserFormulaire(plants) {
             image: image
         };
 
-        plants.push(nouvellePlante);
+        plants.unshift(nouvellePlante);
 
         afficherCards(plants);
         afficherDashboard(plants);
@@ -118,5 +163,6 @@ export function initialiserFormulaire(plants) {
         form.reset();
         form.classList.add("hidden");
         showFormBtn.classList.remove("hidden");
+
     });
 }
