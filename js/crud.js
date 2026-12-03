@@ -15,9 +15,21 @@ export function initialiserFormulaire(plants) {
     });
     const container = document.getElementById("plants-container")
     container.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-id]")
+        const btn = e.target.closest("button[data-action]")
         if (!btn) return
         const id = btn.dataset.id
+        if(btn.dataset.action==="delete"){
+            const confirmation = confirm("voulez-vous vraiment supprimer cette plant ?")
+            if(!confirmation)return
+            
+            const indexSupp= plants.findIndex(p=> p.id === id)
+            if(indexSupp !==-1){
+                plants.splice(indexSupp,1)
+                afficherCards(plants)
+                afficherDashboard(plants)
+            }
+            return
+        }
 
         const plant = plants.find(p => p.id === id)
         console.log(plant);
