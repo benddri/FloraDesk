@@ -1,18 +1,13 @@
 
-import { afficherCards } from "./affichage.js";
 import { afficherDashboard } from "./dashboard.js";
+import { validerFormulaire } from "./validation.js";
 
-export function initialiserFormulaire(plants) {
+export function initialiserFormulaire(plants,appliquerFilters) {
     const form = document.getElementById("plant-form");
     const showFormBtn = document.getElementById("show-form-btn");
     let plantEncoureDeModification = null
     const submitBtn = form.querySelector('button[type="submit"]');
-    const nameError = document.getElementById("name-error")
-    const priceError = document.getElementById("price-error")
-    const quantityError = document.getElementById("quantity-error")
-    const imageError = document.getElementById("image-error")
-    const categoryError = document.getElementById("category-error");
-    const expositionError = document.getElementById("exposition-error");
+
 
     showFormBtn.addEventListener("click", () => {
         form.classList.remove("hidden");
@@ -29,21 +24,22 @@ export function initialiserFormulaire(plants) {
             if (!confirmation) return
 
             const indexSupp = plants.findIndex(p => p.id === id)
-            if (indexSupp !== -1) {
+            if (indexSupp == -1)return
+             
                 plants.splice(indexSupp, 1)
-                afficherCards(plants)
+                appliquerFilters(plants)
                 afficherDashboard(plants)
-            }
-            return
+                return
+          
         }
 
         const plant = plants.find(p => p.id === id)
-        console.log(plant);
+        
 
         if (!plant) return
         plantEncoureDeModification = id
         submitBtn.textContent = "Modifier la plante"
-        console.log(plant);
+       
         form.elements.namedItem("name").value = plant.name
         form.elements.namedItem("scientificName").value = plant.scientificName
         form.elements.namedItem("category").value = plant.category;
@@ -63,6 +59,8 @@ export function initialiserFormulaire(plants) {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
+        if(!validerFormulaire(form))return
+
         const formData = new FormData(form);
 
         const name = formData.get("name").trim();
@@ -73,40 +71,8 @@ export function initialiserFormulaire(plants) {
         const quantity = Number(formData.get("quantity"));
         const price = Number(formData.get("price"));
         const image = formData.get("image").trim();
-        nameError.textContent = "";
-        priceError.textContent = "";
-        quantityError.textContent = "";
-        imageError.textContent = "";
-        categoryError.textContent = "";
-        expositionError.textContent = "";
-        let isValid = true
-        if (!name) {
-            nameError.textContent = "le nom est obligatoire"
-            isValid = false
-        }
-        if (!category) {
-            categoryError.textContent = "Veuillez choisir une catégorie.";
-            isValid = false;
-        }
-        if (!exposition) {
-            expositionError.textContent = "Veuillez choisir une exposition.";
-            isValid = false;
-        }
-        if (price <= 0 || !Number.isFinite(price)) {
-            priceError.textContent = "le prix doit etre supérieur a 0"
-            isValid = false
-        }
-        if (formData.get("quantity") === "" || !Number.isInteger(quantity) || quantity < 0) {
-            quantityError.textContent = "La quantité doit etre un nombre entier positif ou nul.";
-            isValid = false;
-        }
-        if (image && !URL.canParse(image)) {
-            imageError.textContent = "veulliez saisir une URLvalide"
-            isValid = false
-        }
-        if (!isValid) {
-            return;
-        }
+        
+       
 
 
 
@@ -124,8 +90,9 @@ export function initialiserFormulaire(plants) {
                 price: price,
                 image: image
             };
-            afficherCards(plants);
-            afficherDashboard(plants);
+            appliquerFilters(plants);
+            afficherDashboard(plants)
+            
             plantEncoureDeModification = null;
             submitBtn.textContent = "Ajouter la plante";
             form.reset();
@@ -140,8 +107,7 @@ export function initialiserFormulaire(plants) {
         }, 0);
 
         const id = `plant-${String(dernierId + 1).padStart(3, "0")}`;
-        console.log(id);
-
+        
 
         const nouvellePlante = {
             id: id,
@@ -157,7 +123,7 @@ export function initialiserFormulaire(plants) {
 
         plants.unshift(nouvellePlante);
 
-        afficherCards(plants);
+        appliquerFilters(plants);
         afficherDashboard(plants);
 
         form.reset();
