@@ -187,7 +187,7 @@
 
                 </form>
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-green-100 mt-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <input type="text" id="search-plant" placeholder="Rechercher par nom..."
                             class="w-full border border-green-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
 
@@ -199,6 +199,15 @@
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
                             <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                        <select id="sort-plants"
+                            class="w-full border border-green-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                            <option value="">Trier par...</option>
+                            <option value="name-asc">Nom (A-Z)</option>
+                            <option value="name-desc">Nom (Z-A)</option>
+                            <option value="price-asc">Prix (croissant)</option>
+                            <option value="price-desc">Prix (décroissant)</option>
+                            <option value="quantity-asc">Quantité (croissant)</option>
                         </select>
                     </div>
                 </div>

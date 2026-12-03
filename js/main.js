@@ -1,5 +1,4 @@
 import { afficherDashboard } from "./dashboard.js";
-import { afficherCards } from "./affichage.js";
 import { initialiserFormulaire } from "./crud.js";
 import { initialiserFiltres } from "./filtres.js";
 
@@ -14,13 +13,15 @@ async function chargerPlants() {
         }
 
         const data = await response.json();
-        
+
 
         plants = data.plants;
-       
+
         afficherDashboard(plants);
-        afficherCards(plants);
+
         const appliquerFilters = initialiserFiltres(plants);
+        appliquerFilters();
+
         initialiserFormulaire(plants, appliquerFilters);
 
     } catch (error) {
