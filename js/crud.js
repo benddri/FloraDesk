@@ -5,12 +5,42 @@ import { afficherDashboard } from "./dashboard.js";
 export function initialiserFormulaire(plants) {
     const form = document.getElementById("plant-form");
     const showFormBtn = document.getElementById("show-form-btn");
+    let plantEncoureDeModification = null
+    const submitBtn = form.querySelector('button[type="submit"]');
 
     showFormBtn.addEventListener("click", () => {
         form.classList.remove("hidden");
         showFormBtn.classList.add("hidden")
 
     });
+    const container = document.getElementById("plants-container")
+    container.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-id]")
+        if (!btn) return
+        const id = btn.dataset.id
+
+        const plant = plants.find(p => p.id === id)
+        console.log(plant);
+
+        if (!plant) return
+        plantEncoureDeModification = id
+        submitBtn.textContent = "Modifier la plante"
+        console.log(plant);
+        form.elements.namedItem("name").value = plant.name
+        form.elements.namedItem("scientificName").value = plant.scientificName
+        form.elements.namedItem("category").value = plant.category;
+        form.elements.namedItem("exposition").value = plant.exposition;
+        form.elements.namedItem("watering").value = plant.watering;
+        form.elements.namedItem("quantity").value = plant.quantity;
+        form.elements.namedItem("price").value = plant.price;
+        form.elements.namedItem("image").value = plant.image;
+        form.classList.remove("hidden");
+        showFormBtn.classList.add("hidden");
+
+
+    })
+
+
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -25,7 +55,28 @@ export function initialiserFormulaire(plants) {
         const quantity = Number(formData.get("quantity"));
         const price = Number(formData.get("price"));
         const image = formData.get("image");
+        if (plantEncoureDeModification) {
+            const index = plants.findIndex(p => p.id === plantEncoureDeModification);
+            plants[index] = {
+                id: plantEncoureDeModification,
+                name: name,
+                scientificName: scientificName,
+                category: category,
+                exposition: exposition,
+                watering: watering,
+                quantity: quantity,
+                price: price,
+                image: image
+            };
+            afficherCards(plants);
+            afficherDashboard(plants);
+            plantEncoureDeModification = null;
+            submitBtn.textContent = "Ajouter la plante";
+            form.reset();
+            form.classList.add("hidden");
+            showFormBtn.classList.remove("hidden");
 
+        }
         const dernierId = plants.reduce((max, plant) => {
             const numero = Number(plant.id.split("-")[1]);
             return Math.max(max, numero);
@@ -33,7 +84,7 @@ export function initialiserFormulaire(plants) {
 
         const id = `plant-${String(dernierId + 1).padStart(3, "0")}`;
         console.log(id);
-        
+
 
         const nouvellePlante = {
             id: id,
