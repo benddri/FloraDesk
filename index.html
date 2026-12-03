@@ -95,7 +95,7 @@
                     class="bg-green-800 text-white rounded-xl px-6 py-3 hover:bg-green-900 transition">
                     Ajouter une plante
                 </button>
-                <form id="plant-form"
+                <form id="plant-form" novalidate
                     class="bg-white hidden grid grid-cols-2 gap-6  rounded-2xl p-6 shadow-sm border border-green-100 mt-6">
                     <div class="mb-4">
                         <label for="plant-name" class="block text-sm font-medium text-green-900 mb-2">Nom de la plantes
@@ -103,6 +103,7 @@
                         </label>
                         <input type="text" id="plant-name" name="name" required placeholder="Ex:Menthe Verte"
                             class="w-full h-10 border border-green-200 rounded-xl px-3 outline-none focus:ring-green-600">
+                            <p id="name-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <div class="mb-4">
                         <label for="scientific-name" class="block text-sm font-medium text-green-900 mb-2">Nom de
@@ -125,6 +126,7 @@
                             <option value="Succulente">Succulente</option>
                             <option value="Plante ornementale">Plante ornementale</option>
                         </select>
+                        <p id="category-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <div class="mb-4">
                         <label for="plant-exposition" class="block text-sm font-medium text-green-900 mb-2">Exposition
@@ -139,6 +141,7 @@
                             <option value="Ombre">Ombre</option>
 
                         </select>
+                        <p id="exposition-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <div class="mb-4">
                         <label for="plant-watering" class="block text-sm font-medium text-green-900 mb-2">
@@ -156,6 +159,7 @@
                         <input type="number" id="plant-quantity" name="quantity" min="0" step="1" required
                             placeholder="Ex: 25"
                             class="w-full border border-green-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                            <p id="quantity-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <div class="mb-4">
                         <label for="plant-price" class="block text-sm font-medium text-green-900 mb-2">
@@ -165,6 +169,7 @@
                         <input type="number" id="plant-price" name="price" min="0.01" step="any" required
                             placeholder="Ex: 15"
                             class="w-full border border-green-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                            <p id="price-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <div class="mb-4">
                         <label for="plant-image" class="block text-sm font-medium text-green-900 mb-2">
@@ -173,6 +178,7 @@
 
                         <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
                             class="w-full border border-green-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                            <p id="image-error" class="text-red-600 text-sm mt-1"></p>
                     </div>
                     <button type="submit"
                         class="col-span-2 w-full bg-green-800 text-white font-semibold rounded-xl px-6 py-3 hover:bg-green-900 transition">
