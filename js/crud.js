@@ -2,7 +2,7 @@
 import { afficherDashboard } from "./dashboard.js";
 import { validerFormulaire } from "./validation.js";
 
-export function initialiserFormulaire(plants,appliquerFilters) {
+export function initialiserFormulaire(plants, appliquerFilters) {
     const form = document.getElementById("plant-form");
     const showFormBtn = document.getElementById("show-form-btn");
     let plantEncoureDeModification = null
@@ -17,26 +17,26 @@ export function initialiserFormulaire(plants,appliquerFilters) {
     const container = document.getElementById("plants-container")
     container.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-action]")
-        if (!btn) return
+        if (!btn) return;
         const id = btn.dataset.id
         if (btn.dataset.action === "delete") {
             const confirmation = confirm("voulez-vous vraiment supprimer cette plant ?")
-            if (!confirmation) return
+            if (!confirmation) return;
 
             const indexSupp = plants.findIndex(p => p.id === id)
-            if (indexSupp == -1)return
+            if (indexSupp === -1) return;
              
                 plants.splice(indexSupp, 1)
-                appliquerFilters(plants)
+                appliquerFilters()
                 afficherDashboard(plants)
-                return
+                return ;
           
         }
 
         const plant = plants.find(p => p.id === id)
         
 
-        if (!plant) return
+        if (!plant) return;
         plantEncoureDeModification = id
         submitBtn.textContent = "Modifier la plante"
        
@@ -59,7 +59,7 @@ export function initialiserFormulaire(plants,appliquerFilters) {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        if(!validerFormulaire(form))return
+        if(!validerFormulaire(form)) return;
 
         const formData = new FormData(form);
 
@@ -79,6 +79,8 @@ export function initialiserFormulaire(plants,appliquerFilters) {
 
         if (plantEncoureDeModification) {
             const index = plants.findIndex(p => p.id === plantEncoureDeModification);
+
+            if (index === -1) return;   
             plants[index] = {
                 id: plantEncoureDeModification,
                 name: name,
@@ -90,7 +92,7 @@ export function initialiserFormulaire(plants,appliquerFilters) {
                 price: price,
                 image: image
             };
-            appliquerFilters(plants);
+            appliquerFilters();
             afficherDashboard(plants)
             
             plantEncoureDeModification = null;
@@ -123,7 +125,7 @@ export function initialiserFormulaire(plants,appliquerFilters) {
 
         plants.unshift(nouvellePlante);
 
-        appliquerFilters(plants);
+        appliquerFilters();
         afficherDashboard(plants);
 
         form.reset();
