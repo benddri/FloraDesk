@@ -1,9 +1,9 @@
 export function afficherCards(plants) {
     const container = document.getElementById('plants-container');
     container.textContent = "";
-    plants.slice(0,18).forEach(plant => {
+    plants.slice(0, 18).forEach(plant => {
         const card = document.createElement("div")
-        card.classList.add("bg-white", "rounded-2xl", "shadow-sm", "border", "border-green-100","hover:shadow-lg" ,"hover:shadow-blue-500",  "transition", "duration-300", "p-6", "mt-4")
+        card.classList.add("bg-white", "rounded-2xl", "shadow-sm", "border", "border-green-100", "hover:shadow-lg", "hover:shadow-blue-500", "transition", "duration-300", "p-6", "mt-4")
         const img = document.createElement("img");
         img.src = plant.image;
         img.alt = plant.name;
@@ -53,10 +53,25 @@ export function afficherCards(plants) {
             "text-green-800",
             "mt-3"
         )
-        const btnEdit=document.createElement("button")
-        btnEdit.textContent="Modifier";
-        btnEdit.dataset.id=plant.id
-        btnEdit.classList.add("bg-gray-600","text-white","hover:bg-green-800","rounded-xl","px-4","py-2","mt-4")
+        const btnEdit = document.createElement("button")
+        btnEdit.textContent = "Modifier";
+        btnEdit.dataset.id = plant.id
+        btnEdit.dataset.action = "edit";
+        btnEdit.classList.add("bg-gray-600", "text-white", "hover:bg-green-800", "rounded-xl", "px-4", "py-2", "mt-4")
+        const btnDelete = document.createElement("button");
+        btnDelete.textContent = "Supprimer";
+        btnDelete.dataset.id = plant.id;
+        btnDelete.dataset.action = "delete";
+        btnDelete.classList.add(
+            "bg-red-300",
+            "text-white",
+            "hover:bg-red-700",
+            "rounded-xl",
+            "px-4",
+            "py-2",
+            "mt-4",
+            "ml-2"
+        );
         card.appendChild(img);
         card.appendChild(h3)
         card.appendChild(p)
@@ -64,6 +79,7 @@ export function afficherCards(plants) {
         card.appendChild(p3)
         card.appendChild(p4)
         card.appendChild(btnEdit)
+        card.appendChild(btnDelete)
 
         container.appendChild(card)
 
