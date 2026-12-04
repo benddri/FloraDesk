@@ -7,7 +7,8 @@ let plants = [];
 
 async function chargerPlants() {
     try {
-        const response = await fetch("/plants.json");
+        //const response = await fetch("/plants.json");
+        const response = await fetch(`${import.meta.env.BASE_URL}plants.json`);
 
         if (!response.ok) {
             throw new Error(response.status);
