@@ -1,6 +1,7 @@
 import { afficherDashboard } from "./dashboard.js";
 import { initialiserFormulaire } from "./crud.js";
 import { initialiserFiltres } from "./filtres.js";
+import { initialiserMeteo } from "./meteo.js";
 
 let plants = [];
 
@@ -21,12 +22,13 @@ async function chargerPlants() {
 
         const appliquerFilters = initialiserFiltres(plants);
         appliquerFilters();
-
+        
         initialiserFormulaire(plants, appliquerFilters);
-
+        
+        
     } catch (error) {
         console.error("Erreur lors du chargement des plantes:", error);
     }
 }
-
+initialiserMeteo();
 chargerPlants();

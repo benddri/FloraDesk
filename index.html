@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body class="min-h-screen flex flex-col md:flex-row bg-[#F5F5DC]">
+<body class="min-h-screen flex flex-col md:flex-row bg-[#F5F5DC] ">
 
     <aside class="w-full md:w-64 md:min-h-screen bg-green-950 text-white p-6 flex flex-col">
 
@@ -25,10 +25,10 @@
                 🏠 Dashboard
             </a>
 
+
             <a href="#inventaire" class="hover:bg-green-800 rounded-xl px-4 py-3 transition">
                 🌱 Inventaire
             </a>
-
             <a href="#meteo" class="hover:bg-green-800 rounded-xl px-4 py-3 transition">
                 ☀️ Météo
             </a>
@@ -215,14 +215,53 @@
                 </div>
             </section>
 
-            <section id="meteo">
+            <section id="meteo"
+                class="relative min-h-[400px] rounded-2xl overflow-hidden bg-cover bg-center p-10 text-center"
+                style="background-image: url('/assets/images/meteo.png');">
                 <h2 class="text-2xl font-bold text-green-900">Météo</h2>
-                <p class="text-gray-600 mt-2">
+                <p class="text-gray-900 ">
                     Consultez les conditions météorologiques
                 </p>
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-100">
-                    <p class="text-gray-500"> Les informations météo</p>
+                <div class="mt-8 mx-auto bg-white/80 backdrop-blur-sm rounded-2xl p-6 max-w-xl">
+                    <p class="text-gray-700">Choisissez une ville pour consulter la météo</p>
+                    <div class="flex gap-3 mt-4">
+                        <input type="text" id="city-input" placeholder="Entrez une ville..."
+                            class="flex-1 min-w-0 rounded-lg border border-green-200 px-4 py-3 outline-none focus:ring-2 focus:ring-green-500">
+
+                        <button type="button" id="search-weather-btn"
+                            class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
+                            Rechercher
+                        </button>
+                    </div>
+                    <div id="weather-result" class="mt-6 hidden">
+                        <p id="weather-city" class="text-xl font-bold text-green-900"></p>
+
+                        <div class="grid grid-cols-3 gap-4 mt-4">
+                            <div>
+                                <p class="text-3xl mb-2">🌡️</p>
+                                <p class="text-sm text-gray-600">Température</p>
+                                <p id="weather-temperature" class="text-lg font-bold text-gray-900"></p>
+                            </div>
+
+                            <div>
+                                <p class="text-3xl mb-2">💨</p>
+                                <p class="text-sm text-gray-600">Vent</p>
+                                <p id="weather-wind" class="text-lg font-bold text-gray-900"></p>
+                            </div>
+
+                            <div>
+                                <p class="text-3xl mb-2">🌧️</p>
+                                <p class="text-sm text-gray-600">Précipitations</p>
+                                <p id="weather-precipitation" class="text-lg font-bold text-gray-900"></p>
+                            </div>
+                        </div>
+
+                        <p id="watering-advice" class="mt-5 text-green-900 font-medium"></p>
+                    </div>
+                    <p id="weather-error" class="mt-4 text-red-700 font-medium hidden"></p>
+
                 </div>
+
             </section>
 
         </div>
