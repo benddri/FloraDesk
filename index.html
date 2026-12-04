@@ -21,7 +21,7 @@
         </div>
 
         <nav class="flex flex-col gap-3">
-            <a href="#dashboard" class="bg-green-800 rounded-xl px-4 py-3 font-semibold">
+            <a href="#dashboard" class="hover:bg-green-800 rounded-xl px-4 py-3 font-semibold transition">
                 🏠 Dashboard
             </a>
 
@@ -219,7 +219,7 @@
                 class="relative min-h-[400px] rounded-2xl overflow-hidden bg-cover bg-center p-10 text-center"
                 style="background-image: url('/assets/images/meteo.png');">
                 <h2 class="text-2xl font-bold text-green-900">Météo</h2>
-                <p class="text-gray-900 ">
+                <p class="text-gray-900 font-bold ">
                     Consultez les conditions météorologiques
                 </p>
                 <div class="mt-8 mx-auto bg-white/80 backdrop-blur-sm rounded-2xl p-6 max-w-xl">
@@ -233,6 +233,9 @@
                             Rechercher
                         </button>
                     </div>
+                    <p id="weather-loading" class="mt-4 text-green-800 font-medium hidden">
+                        Chargement de la météo...
+                    </p>
                     <div id="weather-result" class="mt-6 hidden">
                         <p id="weather-city" class="text-xl font-bold text-green-900"></p>
 
