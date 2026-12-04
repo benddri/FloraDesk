@@ -8,6 +8,6 @@ export function afficherDashboard(plants){
     const totalDuStock=plants.reduce((total,plant)=>{
         return total+(plant.quantity * plant.price)
     },0)
-    document.getElementById('total-du-stock').textContent=totalDuStock
+    document.getElementById('total-du-stock').textContent=`${totalDuStock} DH`
     }
     
