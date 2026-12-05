@@ -6,21 +6,9 @@ export function afficherCards(plants) {
         const card = document.createElement("div");
 
         card.classList.add(
-            "relative",
-            "overflow-hidden",
-            "rounded-2xl",
-            "shadow-md",
-            "hover:shadow-xl",
-            "transition",
-            "duration-300",
-            "p-6",
-            "mt-4",
-            "min-h-[340px]",
-            "flex",
-            "flex-col",
-            "justify-end",
-            "bg-cover",
-            "bg-center",
+            "relative", "overflow-hidden", "rounded-2xl", "shadow-md",
+            "hover:shadow-xl","transition","duration-300","p-6","mt-4",
+            "min-h-[340px]","flex", "flex-col", "justify-end","bg-cover","bg-center",
             "hover:scale-[1.02]"
         );
 
@@ -81,6 +69,14 @@ export function afficherCards(plants) {
             "w-fit",
             "mb-2"
         );
+        const stockIndicator = document.createElement("span")
+        stockIndicator.textContent = plant.quantity > 0 ? "● Stock disponible" : "● Stock vide";
+
+        stockIndicator.classList.add(
+            "text-sm",
+            "font-bold",
+            plant.quantity > 0 ? "text-green-600" : "text-red-600"
+        );
 
         const p4 = document.createElement("p");
         p4.textContent = `${plant.price} MAD`;
@@ -133,6 +129,7 @@ export function afficherCards(plants) {
         card.appendChild(p);
         card.appendChild(p2);
         card.appendChild(p3);
+        card.appendChild(stockIndicator)
         card.appendChild(p4);
         card.appendChild(buttons);
 
