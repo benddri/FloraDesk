@@ -8,34 +8,20 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body class="min-h-screen flex flex-col md:flex-row bg-[#F5F5DC] ">
+<body class="min-h-screen flex flex-col bg-[#F5F5DC]">
 
-    <aside class="w-full md:w-64 md:min-h-screen bg-green-950 text-white p-6 flex flex-col">
+<header class="bg-green-950 text-white p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
 
-        <div class="text-center mb-10">
-            <div class="text-5xl mb-2">🌿</div>
-            <h1 class="text-2xl font-bold">FloraDesk</h1>
-            <p class="text-green-200 text-sm mt-1">
-                Maîtrisez votre pépinière
-            </p>
-        </div>
+    <h1 class="text-2xl font-bold">🌿 FloraDesk</h1>
 
-        <nav class="flex flex-col gap-3">
-            <a href="#dashboard" class="hover:bg-green-800 rounded-xl px-4 py-3 font-semibold transition">
-                🏠 Dashboard
-            </a>
+    <nav class="flex flex-wrap justify-center gap-4">
+        <a href="#dashboard" class="hover:text-green-300">🏠 Dashboard</a>
+        <a href="#inventaire" class="hover:text-green-300">🌱 Inventaire</a>
+        <a href="#meteo" class="hover:text-green-300">☀️ Météo</a>
+    </nav>
 
-
-            <a href="#inventaire" class="hover:bg-green-800 rounded-xl px-4 py-3 transition">
-                🌱 Inventaire
-            </a>
-            <a href="#meteo" class="hover:bg-green-800 rounded-xl px-4 py-3 transition">
-                ☀️ Météo
-            </a>
-        </nav>
-
-    </aside>
-    <main class="flex-1 min-w-0 min-h-screen bg-[#F5F5DC] px-4 py-8 sm:px-6 lg:px-8">
+</header>
+   <main class="w-full flex-1 min-w-0 bg-[#F5F5DC] px-4 py-6 sm:px-6 md:py-8 lg:px-8">
         <section class="relative bg-cover bg-center rounded-2xl overflow-hidden min-h-48 px-8"
             style="background-image: url('/assets/images/welcome-banner.jpg');">
             <div class="absolute text-center mt-10 inset-0 bg-green-950/20 text-white z-10">
@@ -96,7 +82,7 @@
                     Ajouter une plante
                 </button>
                 <form id="plant-form" novalidate
-                    class="bg-white hidden grid grid-cols-2 gap-6  rounded-2xl p-6 shadow-sm border border-green-100 mt-6">
+                   class="bg-white hidden grid grid-cols-1 sm:grid-cols-2 gap-6 rounded-2xl p-6 shadow-sm border border-green-100 mt-6">
                     <div class="mb-4">
                         <label for="plant-name" class="block text-sm font-medium text-green-900 mb-2">Nom de la plantes
 
@@ -269,6 +255,15 @@
 
         </div>
     </main>
+    <footer class="w-full bg-green-950 text-green-100 px-4 py-6 text-center mt-auto">
+    <p class="text-sm">
+        © 2026 FloraDesk. Tous droits réservés.
+    </p>
+
+    <p class="text-xs text-green-300 mt-2">
+        Gestion intelligente de vos plantes 🌱
+    </p>
+</footer>
 
     <script type="module" src="/js/main.js"></script>
 </body>
