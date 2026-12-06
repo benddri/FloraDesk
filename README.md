@@ -98,7 +98,7 @@ Les fichiers générés seront disponibles dans le dossier `dist/`.
 
 - **Application en ligne :** https://benddri.github.io/FloraDesk/
 - **Dépôt GitHub :** https://github.com/benddri/FloraDesk
-- **Présentation Canva :** https://canva.link/dymslz5qwnppllx
+- **Présentation Canva :** https://canva.link/bv6jx0ok8n0qxm7
 
 ## 🌦️ API météo
 
