@@ -1,32 +1,36 @@
-# 🌿 FloraDesk
+#  FloraDesk
 
-**Application web de gestion d'une pépinière avec suivi météorologique.**
+**FloraDesk est une application web pour gérer une pépinière et consulter la météo.**
 
-## 📌 Présentation du projet
+##  Présentation
 
-FloraDesk est une application web qui permet de gérer facilement les plantes d'une pépinière. Elle offre un tableau de bord pour suivre les indicateurs principaux, un espace de gestion de l'inventaire et une section météo pour consulter les conditions météorologiques d'une ville.
+J'ai réalisé ce projet pour faciliter la gestion des plantes dans une pépinière.
 
-## 🎯 Objectifs
+L'application permet d'ajouter des plantes, de modifier leurs informations, de les supprimer et de consulter les informations météorologiques d'une ville.
 
-- Faciliter la gestion quotidienne d'une pépinière.
-- Organiser et suivre le stock des plantes.
-- Simplifier l'ajout, la modification et la suppression des plantes.
-- Consulter les informations météorologiques pour mieux adapter l'arrosage.
+##  Objectifs
 
-## ✨ Fonctionnalités principales
+- Organiser les plantes dans un seul endroit.
+- Suivre les quantités et les prix.
+- Faciliter la gestion des plantes.
+- Consulter la météo pour avoir une idée sur les besoins en arrosage.
 
-- **Tableau de bord :** affichage des statistiques et des indicateurs de stock.
-- **Gestion de l'inventaire :** affichage des plantes disponibles.
-- **Ajout de plantes :** formulaire avec validation des champs.
-- **Modification et suppression :** gestion des informations des plantes.
-- **Recherche et filtrage :** recherche par nom et filtrage par catégorie.
-- **Tri :** classement des plantes selon différents critères.
-- **Météo :** recherche d'une ville et affichage de la température, du vent et des précipitations.
-- **Conseil d'arrosage :** recommandation selon les conditions météorologiques.
-- **Gestion des erreurs :** affichage des messages et indicateurs de chargement.
-- **Interface responsive :** adaptation aux différentes tailles d'écran.
+##  Fonctionnalités
 
-## 🖥️ Captures d'écran
+- **Tableau de bord :** afficher les statistiques principales.
+- **Inventaire :** afficher la liste des plantes.
+- **Ajouter une plante :** ajouter une nouvelle plante avec un formulaire.
+- **Modifier une plante :** changer les informations d'une plante.
+- **Supprimer une plante :** retirer une plante de la liste.
+- **Recherche :** chercher une plante par son nom.
+- **Filtres :** filtrer les plantes par catégorie.
+- **Tri :** trier les plantes selon le nom, le prix ou la quantité.
+- **Météo :** rechercher une ville et afficher sa température, le vent et les précipitations.
+- **Conseil d'arrosage :** afficher un conseil selon la météo.
+- **Gestion des erreurs :** afficher des messages en cas de problème.
+- **Responsive :** utiliser l'application sur différents écrans.
+
+##  Captures d'écran
 
 ### Tableau de bord
 ![Dashboard](assets/images/screenshot-dashboard.png)
@@ -40,9 +44,40 @@ FloraDesk est une application web qui permet de gérer facilement les plantes d'
 ### Météo
 ![Météo](assets/images/screenshot-meteo.png)
 
-## 🛠️ Technologies utilisées
+##  Structure du projet
 
-- HTML5
+Voici comment les fichiers du projet sont organisés :
+
+```text
+FloraDesk/
+│
+├── assets/
+│   └── images/
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── main.js
+│   ├── affichage.js
+│   ├── crud.js
+│   ├── validation.js
+│   ├── dashboard.js
+│   ├── filtres.js
+│   └── meteo.js
+│
+├── index.html
+├── plants.json
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+##  Technologies utilisées
+
+- HTML
 - Tailwind CSS
 - JavaScript (Vanilla JS)
 - Vite
@@ -50,41 +85,35 @@ FloraDesk est une application web qui permet de gérer facilement les plantes d'
 - API Open-Meteo
 - Git et GitHub
 
-## 🚀 Installation et lancement
+##  Installation et lancement
 
-### Prérequis
+Pour lancer le projet sur votre ordinateur, suivez ces étapes :
 
-- Node.js
-- npm
-- Git
+**1. Cloner le projet :**
 
-### Étapes d'installation
+```bash
+git clone https://github.com/benddri/FloraDesk.git
+```
 
-1. Cloner le dépôt :
+**2. Entrer dans le dossier :**
 
-   ```bash
-   git clone https://github.com/benddri/FloraDesk.git
-   ```
+```bash
+cd FloraDesk
+```
 
-2. Accéder au dossier du projet :
+**3. Installer les dépendances :**
 
-   ```bash
-   cd FloraDesk
-   ```
+```bash
+npm install
+```
 
-3. Installer les dépendances :
+**4. Lancer le projet :**
 
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev
+```
 
-4. Lancer le serveur de développement :
-
-   ```bash
-   npm run dev
-   ```
-
-5. Ouvrir dans le navigateur l'adresse locale indiquée dans le terminal.
+**5.** Ouvrir dans le navigateur l'adresse affichée dans le terminal.
 
 ### Générer la version de production
 
@@ -92,17 +121,19 @@ FloraDesk est une application web qui permet de gérer facilement les plantes d'
 npm run build
 ```
 
-Les fichiers générés seront disponibles dans le dossier `dist/`.
+Les fichiers générés seront dans le dossier `dist/`.
 
-## 🌐 Liens du projet
+##  Liens du projet
 
 - **Application en ligne :** https://benddri.github.io/FloraDesk/
 - **Dépôt GitHub :** https://github.com/benddri/FloraDesk
 - **Présentation Canva :** https://canva.link/bv6jx0ok8n0qxm7
 
-## 🌦️ API météo
+##  API météo
 
-L'application utilise l'API [Open-Meteo](https://open-meteo.com/) pour récupérer les données météorologiques. Aucune clé API n'est nécessaire.
+Pour la météo, j'ai utilisé l'API [Open-Meteo](https://open-meteo.com/).
+
+Elle permet de récupérer les informations météorologiques sans avoir besoin d'une clé API.
 
 ---
 
